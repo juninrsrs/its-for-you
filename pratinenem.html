@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎧 Neon Player</title>
+  <style>
+    /* 🔹 Fundo com gradiente animado */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #000428, #004e92);
+      background-size: 200% 200%;
+      animation: gradientMove 10s infinite alternate;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      transition: background 0.8s ease, color 0.5s ease;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: left top; }
+      100% { background-position: right bottom; }
+    }
+
+    /* 🌞 Modo Claro */
+    body.light {
+      background: linear-gradient(135deg, #e0eafc, #cfdef3);
+      color: #222;
+    }
+
+    /* 🔹 Container com efeito glass */
+    .container {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      transition: 0.5s ease;
+    }
+
+    body.light .container {
+      background: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    /* 🖼️ Imagem */
+    .cover {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+      transition: box-shadow 0.5s;
+    }
+
+    body.light .cover {
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 📝 Caixa de texto fixa */
+    .lyrics-box {
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-height: 140px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: left;
+      color: inherit;
+      transition: 0.4s ease;
+    }
+
+    /* Scroll personalizado */
+    .lyrics-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    .lyrics-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+
+    body.light .lyrics-box {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    /* 🎚️ Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #00ffff;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    input[type="range"]:hover {
+      background: rgba(0, 255, 255, 0.3);
+    }
+
+    body.light input[type="range"] {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    body.light input[type="range"]::-webkit-slider-thumb {
+      background: #333;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 🔘 Botões */
+    .btn {
+      background: rgba(0, 255, 255, 0.2);
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 22px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: rgba(0, 255, 255, 0.4);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+    }
+
+    body.light .btn {
+      background: rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 0, 0, 0.3);
+      color: #222;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    /* 🕓 Tempo */
+    .progress-time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    h2 {
+      margin: 10px 0 0;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    /* 🌗 Botão modo claro/escuro */
+    .mode-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      cursor: pointer;
+      font-size: 20px;
+      color: #fff;
+      transition: 0.4s;
+    }
+
+    .mode-toggle:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    body.light .mode-toggle {
+      background: rgba(0, 0, 0, 0.1);
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌙 Botão de alternância -->
+  <button id="modeToggle" class="mode-toggle">🌙</button>
+
+  <div class="container">
+    <img src="lavaieu.png" alt="Capa da Música" class="cover">
+
+    <!-- 📝 Texto fixo abaixo da imagem -->
+    <div class="lyrics-box">
+      💬 <strong>Descrição:</strong><br>
+      Esta música expressa a vulnerabilidade e sinceridade de quem se entrega ao amor verdadeiro.
+      É uma canção suave e emocional que combina letras sinceras com uma melodia envolvente.<br><br>
+      🎶 "It's you, it's always you..."
+    </div>
+
+    <h2>Ali Gatie - It's You</h2>
+
+    <!-- Barra de Progresso -->
+    <div class="progress-section">
+      <input type="range" id="progressBar" value="0" min="0" max="100">
+      <div class="progress-time">
+        <span id="currentTime">0:00</span>
+        <span id="remainingTime">-0:00</span>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+      <button id="muteBtn" class="btn">🔇</button>
+      <button id="playPauseBtn" class="btn">⏸</button>
+    </div>
+
+    <!-- Volume -->
+    <div class="volume-section">
+      <span id="volumeIcon">🔉</span>
+      <input type="range" id="volume" min="0" max="100" value="50">
+    </div>
+
+    <!-- Áudio -->
+    <audio id="musica" autoplay loop>
+      <source src="Ali Gatie - It's You (Lyrics) [FOiJKl6EHBk].mp3" type="audio/mpeg">
+      Seu navegador não suporta áudio HTML5.
+    </audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById('musica');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const volumeSlider = document.getElementById('volume');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const remainingTimeEl = document.getElementById('remainingTime');
+    const volumeIcon = document.getElementById('volumeIcon');
+    const modeToggle = document.getElementById('modeToggle');
+
+    audio.volume = 0.5;
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateVolumeIcon(v) {
+      if (audio.muted || v === 0) volumeIcon.textContent = '🔇';
+      else if (v <= 0.33) volumeIcon.textContent = '🔈';
+      else if (v <= 0.66) volumeIcon.textContent = '🔉';
+      else volumeIcon.textContent = '🔊';
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!isNaN(audio.duration)) {
+        progressBar.value = (audio.currentTime / audio.duration) * 100;
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        const remaining = audio.duration - audio.currentTime;
+        remainingTimeEl.textContent = `-${formatTime(remaining)}`;
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      remainingTimeEl.textContent = `-${formatTime(audio.duration)}`;
+    });
+
+    progressBar.addEventListener('input', () => {
+      if (!isNaN(audio.duration)) {
+        audio.currentTime = (progressBar.value / 100) * audio.duration;
+      }
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        playPauseBtn.textContent = '⏸';
+      } else {
+        audio.pause();
+        playPauseBtn.textContent = '▶️';
+      }
+    });
+
+    volumeSlider.addEventListener('input', () => {
+      const v = volumeSlider.value / 100;
+      audio.volume = v;
+      audio.muted = false;
+      muteBtn.textContent = '🔇';
+      updateVolumeIcon(v);
+    });
+
+    muteBtn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? '🔈' : '🔇';
+      updateVolumeIcon(audio.muted ? 0 : audio.volume);
+    });
+
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      modeToggle.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+    });
+
+    document.body.addEventListener('click', () => audio.play().catch(()=>{}), { once: true });
+  </script>
+</body>
+</html>
